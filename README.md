@@ -72,6 +72,10 @@ The public repository currently contains the project metadata. Build instruction
 
 See [build prerequisites and commands](docs/BUILD.md) for the development baseline once source is published.
 
+## Project credits
+
+- [@byteKayze](https://github.com/byteKayze) — product direction, requirements, UX and design review.
+
 ## Contributing
 
 Report issues, share feedback or suggest improvements through [GitHub Issues](https://github.com/Amiport-Labs/SoundRust/issues). Please include your operating system, the version if applicable, and steps to reproduce the issue; avoid including personal data or secrets.
