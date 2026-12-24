@@ -1,85 +1,80 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/brand/hero-light.png">
-    <img alt="SoundRust — a cross-platform soundboard built in Rust" src="assets/brand/hero-dark.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/padflare/lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/padflare/lockup-light.svg">
+    <img alt="Padflare · Signal Split" src="docs/padflare/lockup-dark.svg" width="440">
   </picture>
 </p>
 
-<p align="center">
-  <strong>SoundRust</strong> · Open-source soundboard and audio playback application<br>
-  Built in Rust by Amiport Labs.
-</p>
+<h1 align="center">Padflare</h1>
+<p align="center"><strong>Your sounds, one tap away.</strong></p>
+<p align="center">A local-first soundboard and audio-routing project by Amiport Labs.</p>
 
 <p align="center">
+  <strong>English</strong> · <a href="README.ru.md">Русский</a> ·
   <a href="https://github.com/Amiport-Labs/SoundRust/releases">Releases</a> ·
-  <a href="#project">Project</a> ·
-  <a href="#platforms">Platforms</a> ·
-  <a href="https://github.com/Amiport-Labs/SoundRust/issues">Issues</a> ·
-  <a href="README.ru.md">Русский</a>
+  <a href="https://github.com/Amiport-Labs/SoundRust/issues">Feedback</a> ·
+  <a href="LICENSE">MIT</a>
 </p>
+
+> **Design preview · in development.** Padflare is the working name for the SoundRust redesign, pending final name clearance. These images show an interactive browser prototype with silent fixtures. They are not screenshots of a released native application. The new buildable source and installers are not yet published.
+
+## The studio library
 
 <p align="center">
-  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-171717?style=flat-square">
-  <img alt="Core: Rust" src="https://img.shields.io/badge/core-Rust-171717?style=flat-square">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/padflare/studio-1280x800-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/padflare/studio-1280x800-light.png">
+    <img alt="Actual browser prototype, 1280 × 800: sound library, category cards, search and separate Play and Stop controls" src="docs/padflare/studio-1280x800-dark.png" width="100%">
+  </picture>
+  <br><sub>Actual Chromium capture; silent metadata fixtures and local browser preview. Native audio and virtual-mic routing are not available in this prototype.</sub>
 </p>
 
-> **Development in progress.** SoundRust is not yet a public stable release. The source and installers will be published when they are ready. Check **Releases** for verified downloads.
+<details>
+<summary>Compact layout · 390 × 844</summary>
+<p align="center"><img alt="Actual compact browser prototype with two-column sound cards and a persistent transport" src="docs/padflare/studio-390x844-dark.png" width="280"></p>
+</details>
 
-## Project
+## What we're building
 
-SoundRust is designed for quick access to short audio clips: organize a local sound library, find the right sound, play it, and stop it without losing your workflow.
+Padflare puts the sounds you use most within easy reach, whether you're in a voice chat, playing a game or working on an audio project.
 
-| Explore | What SoundRust is being built for |
-| :-- | :-- |
-| **Library** | Import, organize, search and select local clips. |
-| **Playback** | Convenient Play, Pause and immediate Stop controls. |
-| **Workspace** | Clear categories, waveform and clip details. |
-| **Appearance** | Classic, Material 3 Expressive and Liquid Glass interfaces, with light/dark/system appearance planned. |
+| | Interactive browser review | Native development goal |
+| :-- | :-- | :-- |
+| **Library** | Search and filter 1,000 silent metadata fixtures; switch grid/list; favorites, collections and recent. | Organize your own local audio files. |
+| **Playback** | Separate clip selection and simulated transport; inspect details without starting preview. | Responsive Play, Pause, Stop, seek and volume on real audio devices. |
+| **Workspace** | Responsive layout, original illustrative clip art, dark/light and motion settings. | A lightweight, accessible interface for desktop and mobile. |
+| **Routing** | Local-file import uses browser media elements; the decoder-error path was tested. | Choose a supported output and explore virtual-microphone routing where possible. |
 
-These are project goals; feature availability is determined by the published release notes.
+The browser review exercises interface behavior; it does not establish audible playback, physical device support, OS accessibility or native performance. The sample artwork is illustrative, not measured waveforms or audio recordings.
 
-## Platforms
+## Audio routing & platforms
 
-| Platform | Public release status |
-| :-- | :-- |
-| Linux | Targeted · no published installer |
-| Windows | Targeted · no published installer |
-| macOS | Targeted · no published installer |
-| Android | Targeted · no published APK |
-| iOS | Planned · no published app |
+Speaker/headphone playback is different from exposing a virtual microphone to another application. Virtual routing needs a compatible audio device or supported platform mechanism. Its availability is not universal.
 
-## Architecture
+| Platform | Target | Virtual mic for other applications |
+| :-- | :-- | :-- |
+| Linux | Native desktop (planned) | PipeWire-based routing is a candidate; validation pending. |
+| Windows | Native desktop (planned) | Compatible virtual audio device required; validation pending. |
+| macOS | Native desktop (planned) | Compatible virtual audio device required; validation pending. |
+| Android | Native mobile (planned) | OS- and app-dependent; not promised. |
+| iOS | Native mobile (planned) | OS- and app-dependent; not promised. |
 
-SoundRust uses a Rust workspace and a Tauri 2 application shell with a TypeScript/Vite interface. The system WebView renders the interface; it does not bundle Electron. All themes share the same playback state.
+All are development targets. There are no verified installers for the redesigned prototype. Real playback, permissions and cross-app routing will be verified separately on each supported platform.
 
-| Layer | Responsibility |
-| :-- | :-- |
-| `crates/core` | Local catalog, settings and application state |
-| `crates/audio` | Audio decoding, waveform data and device playback |
-| Tauri | Platform integration, Rust IPC and permissions |
-| TypeScript / Vite | Responsive interaction and presentation |
+## Releases & development
 
-## Preview
+Follow [Releases](https://github.com/Amiport-Labs/SoundRust/releases) for verified builds and platform notes when available. The audio/core layer is kept separate from the interface; audio backends (including CPAL and miniaudio) and the UI stack are still being evaluated.
 
-New interface screenshots and short product demonstrations will be added after design approval and verification on the corresponding build. The current brand animation is not a product demonstration.
-
-<p align="center"><a href="assets/brand/brand-motion.gif"><img alt="SoundRust brand mark (static poster; link opens the animated logo)" src="assets/brand/brand-motion-still.png" width="480"></a></p>
-
-## Development
-
-The public repository currently contains the project metadata. Build instructions will accompany the published source; do not install unverified binaries from unofficial mirrors.
-
-See [build prerequisites and commands](docs/BUILD.md) for the development baseline once source is published.
+[Earlier build baseline](docs/BUILD.md) documents a previous prototype, not installation instructions for this redesign. New commands will be published with the corresponding source.
 
 ## Project credits
 
-- [@byteKayze](https://github.com/byteKayze) — product direction, requirements, UX and design review.
+- [@byteKayze](https://github.com/byteKayze): product direction, requirements, UX and design review; documentation and branding.
+- [@Begunok](https://github.com/Begunok): initial repository scaffold.
 
 ## Contributing
 
-Report issues, share feedback or suggest improvements through [GitHub Issues](https://github.com/Amiport-Labs/SoundRust/issues). Please include your operating system, the version if applicable, and steps to reproduce the issue; avoid including personal data or secrets.
+Ideas and reproducible bug reports are welcome through [GitHub Issues](https://github.com/Amiport-Labs/SoundRust/issues). Include the OS, build version (if available) and steps to reproduce. Do not include private audio, credentials or other sensitive data.
 
-## License
-
-SoundRust is released under the [MIT License](LICENSE). Third-party dependencies and assets retain their respective licenses.
+[MIT License](LICENSE) · Amiport Labs. Third-party dependencies and assets retain their respective licenses. [Signal Split icon](docs/padflare/app-icon.svg) · [Space Grotesk wordmark font notice (OFL)](docs/padflare/OFL-SpaceGrotesk.txt)
